@@ -1,0 +1,29 @@
+# Virtual environment
+venv/
+
+# ML model weights
+model/
+*.pt
+
+# YOLO training output
+runs/
+
+# Dataset
+License-Plate-Recognition-4/
+
+# User data
+static/uploads/
+static/results/
+history.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+desktop.ini

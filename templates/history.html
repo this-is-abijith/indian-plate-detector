@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detection History</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body { background: #0b0b0f; color: #e0e0e0; font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
+    .navbar-brand { color: #00e676 !important; font-weight: 700; }
+    .nav-link { color: #aaa !important; }
+    .nav-link:hover { color: #00e676 !important; }
+    .card { background: #13131a; border: 1px solid #1f1f2e; border-radius: 16px; }
+    .plate-text { font-family: 'Courier New', monospace; font-size: 1rem; font-weight: 700; color: #00e676; letter-spacing: 2px; }
+    .thumb { width: 90px; height: 58px; object-fit: cover; border-radius: 6px; border: 1px solid #2a2a3a; cursor: pointer; transition: transform 0.15s; }
+    .thumb:hover { transform: scale(1.08); }
+    .conf-pill { background: #0e2318; color: #00e676; padding: 3px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 600; }
+    table { font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-dark px-4 py-3" style="border-bottom: 1px solid #1f1f2e;">
+  <span class="navbar-brand">🚗 Indian Plate Detector</span>
+  <a href="/" class="nav-link">← Detect</a>
+</nav>
+
+<div class="container py-5" style="max-width: 900px;">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">📋 Detection History</h4>
+    {% if rows %}
+    <form method="POST" action="/clear_history"
+          onsubmit="return confirm('Clear all history?')">
+      <button class="btn btn-outline-danger btn-sm">🗑 Clear All</button>
+    </form>
+    {% endif %}
+  </div>
+
+  {% if rows %}
+  <div class="card overflow-hidden">
+    <table class="table table-dark table-hover align-middle mb-0">
+      <thead style="background:#0e0e18; color:#666; font-size:0.78rem; letter-spacing:1px;">
+        <tr>
+          <th>#</th>
+          <th>PLATE NUMBER</th>
+          <th>CONFIDENCE</th>
+          <th>RESULT</th>
+          <th>DATE & TIME</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td class="text-muted">{{ row[0] }}</td>
+          <td><span class="plate-text">{{ row[1] }}</span></td>
+          <td><span class="conf-pill">{{ row[2] }}%</span></td>
+          <td><a href="/{{ row[3] }}" target="_blank"><img src="/{{ row[3] }}" class="thumb" alt="result"/></a></td>
+          <td><small class="text-muted">{{ row[4] }}</small></td>
+          <td><button class="btn btn-sm btn-outline-success" onclick="copyText('{{ row[1] }}', this)">📋</button></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card p-5 text-center text-muted">
+    <div style="font-size:3rem;">🚗</div>
+    <p class="mt-2">No detections yet. <a href="/" style="color:#00e676;">Upload an image</a> to get started.</p>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✅';
+      setTimeout(() => btn.textContent = '📋', 2000);
+    });
+  }
+</script>
+</body>
+</html>
