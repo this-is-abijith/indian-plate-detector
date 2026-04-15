@@ -22,7 +22,7 @@ designed specifically for Indian number plates.
 ## How to Run
 
 ### 1. Clone the repo
-git clone https://github.com/your-username/indian-plate-detector.git
+git clone https://github.com/this-is-abijith/indian-plate-detector.git
 cd indian-plate-detector
 
 ### 2. Create virtual environment
